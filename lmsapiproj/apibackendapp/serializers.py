@@ -1,0 +1,20 @@
+from rest_framework import serializers
+from .models import User
+from django.contrib.auth.hashers import make_password
+class RegisterSerializer(serializers.ModelSerializer):
+    password=serializers.CharField(Write_only=True)
+    class Meta:
+        model = User
+        fields = ['username','email','password','phone_number','role']
+
+    def create(self, validated_data):
+
+        user = User.objects.create(
+            username=validated_data['username'],
+            email=validated_data['email'],
+            password=make_password(validated_data['password']),
+            phone_number=validated_data.get('phone_number')
+            
+        )
+
+        return user
